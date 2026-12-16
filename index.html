@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Texas Avenue Home Purchase Simulator</title><style>input:disabled,select:disabled,button:disabled{opacity:.72;cursor:default}body{margin:0;background:#f2f5f4;color:#172d36;font:15px system-ui,sans-serif}header{padding:28px max(18px,calc((100vw - 1240px)/2));background:#183a43;color:white}h1{font-size:clamp(23px,4vw,34px);margin:0 0 8px;font-weight:650}h2{font-size:18px;margin:0 0 12px}p{line-height:1.5}header p{margin:0;color:#d4e8e3}.shell{max-width:1240px;margin:24px auto;padding:0 16px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.kpi,.panel{background:white;border:1px solid #d5dfdd;border-radius:10px;padding:16px}.kpi span{font-size:13px;color:#4c646c;display:block}.kpi strong{display:block;font-size:26px;margin-top:8px;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:minmax(300px, .9fr) minmax(0,1.1fr);gap:18px;align-items:start}.field{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid #edf0ef}.field small{grid-column:1/-1;color:#607378}.field span{font-weight:550}input,select{background:#eff7ff;border:1px solid #bacdd8;padding:8px 6px;border-radius:5px;font:inherit;width:100%;box-sizing:border-box;color:#144e84}input:focus,select:focus{outline:2px solid #4286be}button{border:1px solid #34676c;border-radius:6px;background:white;color:#204b50;padding:8px 12px;font:inherit;cursor:pointer}button:hover{background:#e4efed}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.panel{margin-bottom:14px}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 0;border-bottom:1px solid #e8eeec;font-weight:400}td{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;padding-left:10px;white-space:nowrap}.bar{height:13px;background:#dbe5e3;border-radius:5px;overflow:hidden;margin:5px 0 12px}.bar i{display:block;height:100%;background:#4b8775}.brow{display:flex;justify-content:space-between;gap:10px}.section{margin-top:22px}.warn{background:#fff3db;color:#6a4c16;padding:12px;border-radius:6px;margin:12px 0;line-height:1.4}.negative{color:#a12f29}.note{font-size:13px;color:#52676b}.preset{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0} @media(max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:22px}.field{grid-template-columns:minmax(0,1fr) 118px}}@media print{button{display:none}.grid{display:block}.panel{break-inside:avoid}}</style></head><body><header><h1>Texas Avenue Home Purchase Simulator</h1><p>2849 Texas Avenue • Household scenario • no personal finances</p></header><main class="shell"><div class="toolbar"><button disabled id="reset">Reset assumptions</button><button disabled id="print">Print / Save PDF</button></div><div class="kpis"><div class="kpi"><span>Mortgage + tax + insurance / month</span><strong data-val="mort">$3,158</strong></div><div class="kpi"><span>Owner cost during prepaid period</span><strong data-val="preCost">$2,738</strong></div><div class="kpi"><span>Owner cost after prepaid period</span><strong data-val="postCost">$2,278</strong></div><div class="kpi"><span>Cash needed incl. inspection</span><strong data-val="cashNeeded">$14,250</strong></div></div><div class="warn" id="warning">Showing the saved baseline figures. If this message remains, your viewer is not running JavaScript. Download the file and open it in a desktop web browser to change assumptions.</div><div class="grid"><section class="panel"><h2>Editable assumptions</h2><div class="preset"><button disabled data-price="340000">$340k</button><button disabled data-price="350000">$350k</button><button disabled data-price="375000">$375k</button><button disabled data-price="405000">$405k</button></div><div class="field"><span>Purchase price slider</span><input disabled type="range" id="priceSlider" min="250000" max="500000" step="1000" value="350000"></div><label class="field"><span>Purchase price</span><input disabled type="number" id="price" min="0" step="any" value="350000" ><small>Negotiable; prior listing $405,000</small></label><label class="field"><span>Loan type (1 FHA, 2 conventional)</span><select disabled id="kind"><option value="1">FHA</option><option value="2">Conventional</option></select><small>Use 1 or 2; illustration, not approval</small></label><label class="field"><span>Loan term (years)</span><input disabled type="number" id="term" min="1" step="1" value="30" ><small>Fixed-rate amortization</small></label><label class="field"><span>FHA interest rate (%)</span><input disabled type="number" id="fhaRate" min="0" max="100" step="any" value="7" data-pct="true"><small>Illustrative, not a quote</small></label><label class="field"><span>Conventional interest rate (%)</span><input disabled type="number" id="convRate" min="0" max="100" step="any" value="7" data-pct="true"><small>Illustrative, not a quote</small></label><label class="field"><span>FHA down payment (%)</span><input disabled type="number" id="fhaDown" min="0" max="100" step="any" value="3.5" data-pct="true"><small>Editable; confirm eligibility</small></label><label class="field"><span>Conventional down payment (%)</span><input disabled type="number" id="convDown" min="0" max="100" step="any" value="5" data-pct="true"><small>Editable; confirm eligibility</small></label><label class="field"><span>FHA upfront MIP (financed) (%)</span><input disabled type="number" id="upfrontMI" min="0" max="100" step="any" value="1.75" data-pct="true"><small>Illustrative assumption</small></label><label class="field"><span>FHA annual MIP rate (%)</span><input disabled type="number" id="fhaMI" min="0" max="100" step="any" value="0.55" data-pct="true"><small>Initial balance estimate; actual schedule varies</small></label><label class="field"><span>Conventional annual PMI rate (%)</span><input disabled type="number" id="convMI" min="0" max="100" step="any" value="0.8" data-pct="true"><small>Illustrative; quote required; zero if down ≥20%</small></label><label class="field"><span>Tax appraised value override</span><input disabled type="number" id="appraisal" min="0" step="any" value="0" ><small>0 uses purchase price; actual assessment may differ</small></label><label class="field"><span>Annual effective property tax rate (%)</span><input disabled type="number" id="taxRate" min="0" max="100" step="any" value="1.6" data-pct="true"><small>Planning proxy: city tax / old appraised value</small></label><label class="field"><span>Homeowners insurance / month</span><input disabled type="number" id="insurance" min="0" step="any" value="250" ><small>Estimate; obtain insurer quote</small></label><label class="field"><span>Total utilities / month</span><input disabled type="number" id="utils" min="0" step="any" value="400" ><small>Assume equal shares among four occupants</small></label><label class="field"><span>Maintenance reserve / month</span><input disabled type="number" id="maint" min="0" step="any" value="400" ><small>Planning allowance, not a repair estimate</small></label><label class="field"><span>Roommate 1 base rent / month</span><input disabled type="number" id="rentA" min="0" step="any" value="460" ><small>Utilities separate</small></label><label class="field"><span>Roommate 2 base rent / month</span><input disabled type="number" id="rentB" min="0" step="any" value="460" ><small>Utilities separate</small></label><label class="field"><span>Roommate 3 base rent / month</span><input disabled type="number" id="rentC" min="0" step="any" value="460" ><small>Prepaid rent applies only to this rent</small></label><label class="field"><span>Roommate 3 prepaid rent</span><input disabled type="number" id="advance" min="0" step="any" value="20000" ><small>Conditional proposal; no gift or equity assumed</small></label><label class="field"><span>Use prepaid funds at close? (1 yes, 0 no)</span><select disabled id="accepted"><option value="1">Yes (conditional)</option><option value="0">No</option></select><small>Hypothetical only; lender must expressly approve</small></label><label class="field"><span>Closing costs and prepaids (%)</span><input disabled type="number" id="closingPct" min="0" max="100" step="any" value="3" data-pct="true"><small>Excludes separately entered inspection</small></label><label class="field"><span>Requested seller credit</span><input disabled type="number" id="sellerCredit" min="0" step="any" value="10000" ><small>Capped at closing costs in model; lender limits apply</small></label><label class="field"><span>Separate inspection / other upfront costs</span><input disabled type="number" id="inspection" min="0" step="any" value="1500" ><small>Avoid counting a cost twice</small></label><label class="field"><span>Target cash reserve after closing</span><input disabled type="number" id="reserve" min="0" step="any" value="15000" ><small>Illustrative emergency/repair target</small></label></section><div><section class="panel"><h2>Financing & household budget</h2><table><tbody><tr><th>Active interest rate</th><td data-val="rate">7.00%</td></tr><tr><th>Active down payment rate</th><td data-val="downRate">3.50%</td></tr><tr><th>Down payment</th><td data-val="down">$12,250</td></tr><tr><th>Base mortgage</th><td data-val="baseLoan">$337,750</td></tr><tr><th>Mortgage incl. financed upfront MIP</th><td data-val="loan">$343,661</td></tr><tr><th>Principal and interest / month</th><td data-val="pi">$2,286</td></tr><tr><th>Initial mortgage insurance / month</th><td data-val="mi">$155</td></tr><tr><th>Projected property tax / month</th><td data-val="tax">$467</td></tr><tr><th>Mortgage + tax + insurance / month</th><td data-val="mort">$3,158</td></tr><tr><th>Household costs / month</th><td data-val="total">$3,958</td></tr><tr><th>Utility contribution per occupant</th><td data-val="utilShare">$100</td></tr><tr><th>Prepaid rent duration (months)</th><td data-val="prepayMonths">43.5</td></tr><tr><th>Full months without base rent</th><td data-val="fullMonths">43</td></tr><tr><th>Rent due in month after full months</th><td data-val="partialDue">$240</td></tr><tr><th>Monthly rent/utility collections during prepay</th><td data-val="preRent">$1,220</td></tr><tr><th>Monthly collections after prepay</th><td data-val="postRent">$1,680</td></tr><tr><th>Owner cost during prepaid period</th><td data-val="preCost">$2,738</td></tr><tr><th>Owner cost after prepaid period</th><td data-val="postCost">$2,278</td></tr><tr><th>Estimated closing costs</th><td data-val="grossClosing">$10,500</td></tr></tbody></table></section><section class="panel"><h2>Closing and funding</h2><table><tbody><tr><th>Seller credit applied</th><td data-val="credit">$10,000</td></tr><tr><th>Cash needed incl. inspection</th><td data-val="cashNeeded">$14,250</td></tr><tr><th>Prepaid funds assumed available at close</th><td data-val="eligibleAdvance">$20,000</td></tr><tr><th>Other upfront funding needed</th><td data-val="remainingFunding">$0</td></tr><tr><th>Other funding needed incl. target reserve</th><td data-val="fundWithReserve">$9,250</td></tr></tbody></table></section><section class="panel"><h2>Vacancy stress test</h2><table><tbody><tr><th>During prepay: roommate 1 leaves</th><td data-val="preLoseA">$3,298</td></tr><tr><th>During prepay: roommate 2 leaves</th><td data-val="preLoseB">$3,298</td></tr><tr><th>During prepay: roommate 3 leaves</th><td data-val="preLoseC">$2,838</td></tr><tr><th>During prepay: both paying roommates leave</th><td data-val="preLoseAB">$3,858</td></tr><tr><th>After prepay: roommate 1 leaves</th><td data-val="postLoseA">$2,838</td></tr><tr><th>After prepay: roommate 2 leaves</th><td data-val="postLoseB">$2,838</td></tr><tr><th>After prepay: roommate 3 leaves</th><td data-val="postLoseC">$2,838</td></tr><tr><th>All roommates leave</th><td data-val="solo">$3,958</td></tr></tbody></table></section><section class="panel"><h2>Owner cost by occupancy</h2><div id="bars"><div><div class="brow"><span>All stay (prepaid)</span><strong>$2,738</strong></div><div class="bar"><i style="width:69.17519489090076%"></i></div></div><div><div class="brow"><span>Roommate 1 leaves</span><strong>$3,298</strong></div><div class="bar"><i style="width:83.32428576065124%"></i></div></div><div><div class="brow"><span>Roommate 2 leaves</span><strong>$3,298</strong></div><div class="bar"><i style="width:83.32428576065124%"></i></div></div><div><div class="brow"><span>Both paying roommates leave</span><strong>$3,858</strong></div><div class="bar"><i style="width:97.4733766304017%"></i></div></div><div><div class="brow"><span>No roommates</span><strong>$3,958</strong></div><div class="bar"><i style="width:100%"></i></div></div><div><div class="brow"><span>All stay (after prepaid)</span><strong>$2,278</strong></div><div class="bar"><i style="width:57.55272739074859%"></i></div></div></div></section><section class="panel note"><h2>Important assumptions</h2><ul><li>All numbers are illustrations, not lender quotes or approval. Inputs in blue are editable.</li><li>Prepaid rent is a conditional arrangement; no double counting of monthly rent. No advance refund modeled.</li><li>If roommate 3 leaves early, refund or credit obligations may be substantial; settle contract before purchase.</li><li>Seller credit cannot reduce down payment here. Confirm credit caps, eligible costs and source of funds with lender.</li><li>Property taxes use 1.6% planning proxy ($1,169.75 / $73,047 city record); assessment not guaranteed.</li><li>Mortgage insurance uses initial base balance; actual premiums, cancellation and tax effects are not modeled.</li><li>Vacancy scenarios keep full utilities and maintenance budget; no replacement income or refund is assumed.</li><li>Rental income taxes, repairs beyond reserve, HOA and refinancing are not included. Review with lender/CPA.</li></ul><p>Nothing is transmitted or stored. Closing funding uses the advance only when the conditional switch is on. Prepaid months remain based on the proposed agreement even when the advance cannot fund closing.</p></section></div></div></main><script>const IF=(a,b,c)=>a?b:c, MAX=Math.max,MIN=Math.min,INT=Math.floor;
+function calculate(i){
+const price=i.price;
+const kind=i.kind;
+const term=i.term;
+const fhaRate=i.fhaRate;
+const convRate=i.convRate;
+const fhaDown=i.fhaDown;
+const convDown=i.convDown;
+const upfrontMI=i.upfrontMI;
+const fhaMI=i.fhaMI;
+const convMI=i.convMI;
+const appraisal=i.appraisal;
+const taxRate=i.taxRate;
+const insurance=i.insurance;
+const utils=i.utils;
+const maint=i.maint;
+const rentA=i.rentA;
+const rentB=i.rentB;
+const rentC=i.rentC;
+const advance=i.advance;
+const accepted=i.accepted;
+const closingPct=i.closingPct;
+const sellerCredit=i.sellerCredit;
+const inspection=i.inspection;
+const reserve=i.reserve;
+const rate=IF(kind==1,fhaRate,convRate);
+const downRate=IF(kind==1,fhaDown,convDown);
+const down=price*downRate;
+const baseLoan=price-down;
+const loan=baseLoan*(1+IF(kind==1,upfrontMI,0));
+const pi=IF(rate==0,loan/(term*12),loan*(rate/12)/(1-(1+rate/12)**(-term*12)));
+const mi=baseLoan*IF(kind==1,fhaMI,IF(downRate>=0.2,0,convMI))/12;
+const tax=IF(appraisal==0,price,appraisal)*taxRate/12;
+const mort=pi+mi+tax+insurance;
+const total=mort+utils+maint;
+const utilShare=utils/4;
+const prepayMonths=IF(rentC>0,advance/rentC,0);
+const fullMonths=IF(rentC>0,INT(prepayMonths),0);
+const partialDue=IF(rentC>0,rentC-MAX(0,advance-fullMonths*rentC),0);
+const preRent=rentA+rentB+IF(advance>0,0,rentC)+3*utilShare;
+const postRent=rentA+rentB+rentC+3*utilShare;
+const preCost=total-preRent;
+const postCost=total-postRent;
+const grossClosing=price*closingPct;
+const credit=MIN(grossClosing,sellerCredit);
+const cashNeeded=down+grossClosing-credit+inspection;
+const eligibleAdvance=IF(accepted==1,advance,0);
+const remainingFunding=MAX(0,cashNeeded-eligibleAdvance);
+const fundWithReserve=MAX(0,cashNeeded+reserve-eligibleAdvance);
+const preLoseA=preCost+rentA+utilShare;
+const preLoseB=preCost+rentB+utilShare;
+const preLoseC=preCost+IF(advance>0,0,rentC)+utilShare;
+const preLoseAB=preCost+rentA+rentB+2*utilShare;
+const postLoseA=postCost+rentA+utilShare;
+const postLoseB=postCost+rentB+utilShare;
+const postLoseC=postCost+rentC+utilShare;
+const solo=total;
+return {rate,downRate,down,baseLoan,loan,pi,mi,tax,mort,total,utilShare,prepayMonths,fullMonths,partialDue,preRent,postRent,preCost,postCost,grossClosing,credit,cashNeeded,eligibleAdvance,remainingFunding,fundWithReserve,preLoseA,preLoseB,preLoseC,preLoseAB,postLoseA,postLoseB,postLoseC,solo};}
+const specs=[["price",350000,"money"],["kind",1,"int"],["term",30,"int"],["fhaRate",0.07,"pct"],["convRate",0.07,"pct"],["fhaDown",0.035,"pct"],["convDown",0.05,"pct"],["upfrontMI",0.0175,"pct"],["fhaMI",0.0055,"pct"],["convMI",0.008,"pct"],["appraisal",0,"money"],["taxRate",0.016,"pct"],["insurance",250,"money"],["utils",400,"money"],["maint",400,"money"],["rentA",460,"money"],["rentB",460,"money"],["rentC",460,"money"],["advance",20000,"money"],["accepted",1,"int"],["closingPct",0.03,"pct"],["sellerCredit",10000,"money"],["inspection",1500,"money"],["reserve",15000,"money"]];const labels={"rate":["Active interest rate","pct"],"downRate":["Active down payment rate","pct"],"down":["Down payment","money"],"baseLoan":["Base mortgage","money"],"loan":["Mortgage incl. financed upfront MIP","money"],"pi":["Principal and interest / month","money"],"mi":["Initial mortgage insurance / month","money"],"tax":["Projected property tax / month","money"],"mort":["Mortgage + tax + insurance / month","money"],"total":["Household costs / month","money"],"utilShare":["Utility contribution per occupant","money"],"prepayMonths":["Prepaid rent duration (months)","dec"],"fullMonths":["Full months without base rent","int"],"partialDue":["Rent due in month after full months","money"],"preRent":["Monthly rent/utility collections during prepay","money"],"postRent":["Monthly collections after prepay","money"],"preCost":["Owner cost during prepaid period","money"],"postCost":["Owner cost after prepaid period","money"],"grossClosing":["Estimated closing costs","money"],"credit":["Seller credit applied","money"],"cashNeeded":["Cash needed incl. inspection","money"],"eligibleAdvance":["Prepaid funds assumed available at close","money"],"remainingFunding":["Other upfront funding needed","money"],"fundWithReserve":["Other funding needed incl. target reserve","money"],"preLoseA":["During prepay: roommate 1 leaves","money"],"preLoseB":["During prepay: roommate 2 leaves","money"],"preLoseC":["During prepay: roommate 3 leaves","money"],"preLoseAB":["During prepay: both paying roommates leave","money"],"postLoseA":["After prepay: roommate 1 leaves","money"],"postLoseB":["After prepay: roommate 2 leaves","money"],"postLoseC":["After prepay: roommate 3 leaves","money"],"solo":["All roommates leave","money"]};
+const $ = id => document.getElementById(id);
+const usd = n => n.toLocaleString("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+function fmt(n,t){return !Number.isFinite(n)?"—":t==="money"?usd(n):t==="pct"?(n*100).toFixed(2)+"%":t==="dec"?n.toFixed(1):Math.round(n).toLocaleString("en-US");}
+const initial = Object.fromEntries(specs.map(x=>[x[0],x[1]]));
+const scenarioKeys = [["All stay (prepaid)","preCost"],["Roommate 1 leaves","preLoseA"],["Roommate 2 leaves","preLoseB"],["Both paying roommates leave","preLoseAB"],["No roommates","solo"],["All stay (after prepaid)","postCost"]];
+function render(r){
+  document.querySelectorAll("[data-val]").forEach(el=>{
+    const k=el.dataset.val;
+    el.textContent=fmt(r[k],labels[k][1]);
+    el.classList.toggle("negative",r[k]<0);
+  });
+  const max=Math.max(1,...scenarioKeys.map(x=>r[x[1]]));
+  $("bars").innerHTML=scenarioKeys.map(([label,k])=>'<div><div class="brow"><span>'+label+'</span><strong>'+usd(r[k])+'</strong></div><div class="bar"><i style="width:'+Math.max(0,r[k]/max*100)+'%"></i></div></div>').join("");
+}
+function reset(){
+  for(const [id,val,t] of specs) $(id).value=t==="pct"?String(Number((val*100).toFixed(8))):String(val);
+  $("priceSlider").value=$("price").value;
+  update();
+}
+function update(){
+  const i={};
+  const invalid=[];
+  for(const [id,def,t] of specs){
+    const raw=$(id).value.trim();
+    const n=Number(raw);
+    i[id]=n/(t==="pct"?100:1);
+    const positive=["price","term"].includes(id);
+    const integer=["term"].includes(id);
+    const bad=raw===""||!Number.isFinite(n)||n<0||(positive&&n<=0)||(integer&&!Number.isInteger(n))||(t==="pct"&&n>100)||(["fhaDown","convDown"].includes(id)&&n>=100)||(id==="kind"&&n!==1&&n!==2)||(id==="accepted"&&n!==0&&n!==1);
+    if(bad) invalid.push($(id).closest("label")?.querySelector("span")?.textContent||id);
+  }
+  if(i.advance>0&&i.rentC<=0)invalid.push("Roommate 3 base rent must be positive if rent is prepaid");
+  if(invalid.length){
+    $("warning").textContent="Showing the last valid calculation. Correct: "+invalid.join("; ")+".";
+    return;
+  }
+  const r=calculate(i);
+  if(Object.values(r).some(n=>!Number.isFinite(n))){
+    $("warning").textContent="Showing the last valid calculation. Check unusually large or small assumptions.";return;
+  }
+  render(r);
+  $("warning").textContent="Live calculation • Illustrative figures. "+(i.accepted===1&&i.advance>0?"Closing assumes the lender accepts prepaid rent as funding; this is not confirmed.":"Prepaid funds are excluded from closing funds.")+" No eligibility or approval implied.";
+}
+function init(){
+  document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",()=>{
+    if(el.id==="priceSlider")$("price").value=el.value;
+    else if(el.id==="price")$("priceSlider").value=el.value;
+    update();
+  }));
+  document.querySelectorAll("[data-price]").forEach(b=>b.onclick=()=>{$("price").value=b.dataset.price;$("priceSlider").value=b.dataset.price;update();});
+  $("reset").onclick=reset;
+  $("print").onclick=()=>window.print();
+  reset();
+  document.querySelectorAll("input,select,button").forEach(el=>el.disabled=false);
+}
+try{init();}catch(e){$("warning").textContent="Showing the saved baseline. Interactive calculations did not initialize in this viewer. Open the file in a web browser.";console.error(e);}
+</script></body></html>
